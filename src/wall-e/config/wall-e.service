@@ -1,0 +1,20 @@
+[Unit]
+After=dev-ttyAMA0.device
+Requires=dev-ttyAMA0.device
+# Restart max 5 times in 60 seconds. If still not running, just give up.
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+WorkingDirectory=/home/wall-e/microros_ws/
+User=wall-e
+Group=dialout
+ExecStart=/home/wall-e/microros_ws/src/wall-e/launch/launch-wall-e.bash
+KillSignal=SIGINT
+
+# Restart, whatever the reason for stopping was
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
